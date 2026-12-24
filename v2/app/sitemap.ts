@@ -8,10 +8,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const designProjects = await getPublicDesignProjects();
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/work`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/design`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/tech`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/architecture`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${siteUrl}/blog`, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/shelf`, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${siteUrl}/work`, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${siteUrl}/design`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/substack`, changeFrequency: "monthly", priority: 0.4 }
   ];
   return [

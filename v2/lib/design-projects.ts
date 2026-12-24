@@ -1,6 +1,11 @@
 import { ObjectId, type Document } from "mongodb";
 import { getCollection } from "@/lib/mongodb";
 
+export type DesignSocialLink = {
+  label: string;
+  url: string;
+};
+
 export type DesignProject = Document & {
   _id?: ObjectId;
   title: string;
@@ -13,6 +18,9 @@ export type DesignProject = Document & {
   coverImage: string;
   gallery: string[];
   tags: string[];
+  socialLinks?: DesignSocialLink[];
+  brandGuidelineUrl?: string;
+  brandGuidelineLabel?: string;
   featured: boolean;
   status: "DRAFT" | "PUBLISHED";
   sortOrder: number;
@@ -32,6 +40,9 @@ export type DesignProjectData = {
   coverImage: string;
   gallery: string[];
   tags: string[];
+  socialLinks?: DesignSocialLink[];
+  brandGuidelineUrl?: string;
+  brandGuidelineLabel?: string;
   featured: boolean;
   status: "DRAFT" | "PUBLISHED";
   sortOrder: number;
@@ -129,7 +140,14 @@ export function serializeDesignProject(project: DesignProject) {
   const categories = Array.isArray(project.categories) && project.categories.length
     ? project.categories
     : [project.category || "Others"];
-  return { ...rest, categories, id: _id.toString() };
+  return {
+    ...rest,
+    categories,
+    socialLinks: Array.isArray(project.socialLinks) ? project.socialLinks : [],
+    brandGuidelineUrl: project.brandGuidelineUrl || "",
+    brandGuidelineLabel: project.brandGuidelineLabel || "",
+    id: _id.toString(),
+  };
 }
 
 export function asDesignProjectId(id: string) {

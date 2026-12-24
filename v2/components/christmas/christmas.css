@@ -1,0 +1,720 @@
+/* ==========================================================================
+   Festive Christmas Gift Experience — Route-Scoped Stylesheet
+   Only loaded inside /christmas, /[name]/christmas, and /admin/christmas preview.
+   Zero impact on normal portfolio pages. Compositor-only animations for 60fps.
+   ========================================================================== */
+
+.holiday-stage {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.25rem max(2rem, env(safe-area-inset-bottom));
+  font-family: var(--font-holiday-body), "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--h-fg);
+  background: var(--h-bg);
+  isolation: isolate;
+}
+
+.holiday-stage--embedded {
+  min-height: 620px;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 3.5rem 1rem 2rem;
+}
+
+/* Typography helpers */
+.holiday-script {
+  font-family: var(--font-holiday-script), "Great Vibes", cursive;
+  font-weight: 400;
+}
+
+.holiday-display {
+  font-family: var(--font-holiday-display), "Playfair Display", Georgia, serif;
+}
+
+/* ==========================================================================
+   Six Christmas-First Theme Worlds
+   ========================================================================== */
+
+.holiday-theme-classic-christmas {
+  --h-bg: radial-gradient(circle at 50% 22%, #1d5736 0%, #103522 48%, #071b11 100%);
+  --h-fg: #fffdf8;
+  --h-muted: rgba(255, 248, 232, 0.78);
+  --h-gold: #f5c663;
+  --h-gold-soft: rgba(245, 198, 99, 0.25);
+  --h-accent: #c11e32;
+  --h-card-bg: linear-gradient(165deg, #fffef9 0%, #fdf4e4 100%);
+  --h-card-fg: #1d2d22;
+  --h-card-muted: #526157;
+  --h-card-border: #e5c685;
+  --h-card-trim: #b91c2c;
+  --h-beam: radial-gradient(ellipse at bottom, rgba(255, 224, 130, 0.75) 0%, rgba(255, 210, 100, 0.2) 48%, transparent 74%);
+  --h-btn-bg: linear-gradient(135deg, #d62839 0%, #a51424 100%);
+  --h-btn-fg: #fffdf8;
+  --h-btn-ring: rgba(245, 198, 99, 0.6);
+  --h-pill-bg: rgba(255, 248, 230, 0.12);
+  --h-pill-border: rgba(245, 198, 99, 0.35);
+  --h-hearth: radial-gradient(ellipse at 50% 100%, rgba(245, 198, 99, 0.18), transparent 60%);
+}
+
+.holiday-theme-babe-christmas {
+  --h-bg: radial-gradient(circle at 50% 24%, #6a1834 0%, #3d0d1f 48%, #1e050e 100%);
+  --h-fg: #fff2ec;
+  --h-muted: rgba(255, 226, 214, 0.8);
+  --h-gold: #f4c6a4;
+  --h-gold-soft: rgba(244, 198, 164, 0.25);
+  --h-accent: #e06d88;
+  --h-card-bg: linear-gradient(160deg, #3c0e1e 0%, #260812 100%);
+  --h-card-fg: #fff2ec;
+  --h-card-muted: rgba(255, 220, 206, 0.82);
+  --h-card-border: rgba(244, 198, 164, 0.52);
+  --h-card-trim: #f4c6a4;
+  --h-beam: radial-gradient(ellipse at bottom, rgba(255, 206, 178, 0.78) 0%, rgba(235, 118, 148, 0.28) 46%, transparent 74%);
+  --h-btn-bg: linear-gradient(135deg, #f5c9a8 0%, #e09e7b 100%);
+  --h-btn-fg: #340a18;
+  --h-btn-ring: rgba(255, 226, 210, 0.65);
+  --h-pill-bg: rgba(255, 225, 215, 0.12);
+  --h-pill-border: rgba(244, 198, 164, 0.38);
+  --h-hearth: radial-gradient(ellipse at 50% 100%, rgba(240, 128, 128, 0.22), transparent 62%);
+}
+
+.holiday-theme-friends-christmas {
+  --h-bg: radial-gradient(circle at 50% 20%, #155c51 0%, #0b352f 50%, #051c19 100%);
+  --h-fg: #fff9ef;
+  --h-muted: rgba(255, 245, 224, 0.82);
+  --h-gold: #ffd166;
+  --h-gold-soft: rgba(255, 209, 102, 0.28);
+  --h-accent: #de354c;
+  --h-card-bg: linear-gradient(165deg, #fffdf8 0%, #fff2df 100%);
+  --h-card-fg: #142c28;
+  --h-card-muted: #45605b;
+  --h-card-border: #ffd166;
+  --h-card-trim: #de354c;
+  --h-beam: radial-gradient(ellipse at bottom, rgba(255, 219, 112, 0.85) 0%, rgba(222, 53, 76, 0.22) 50%, transparent 74%);
+  --h-btn-bg: linear-gradient(135deg, #f2435b 0%, #c82138 100%);
+  --h-btn-fg: #fffdf8;
+  --h-btn-ring: rgba(255, 209, 102, 0.72);
+  --h-pill-bg: rgba(255, 250, 235, 0.14);
+  --h-pill-border: rgba(255, 209, 102, 0.42);
+  --h-hearth: radial-gradient(ellipse at 50% 100%, rgba(255, 209, 102, 0.16), transparent 62%);
+}
+
+.holiday-theme-roommates-christmas {
+  --h-bg: radial-gradient(circle at 50% 80%, #5b2912 0%, #2d150c 46%, #140905 100%);
+  --h-fg: #fff4e3;
+  --h-muted: rgba(255, 232, 202, 0.8);
+  --h-gold: #f5aa57;
+  --h-gold-soft: rgba(245, 170, 87, 0.28);
+  --h-accent: #d93829;
+  --h-card-bg: linear-gradient(170deg, #fffaf0 0%, #f8ebd4 100%);
+  --h-card-fg: #2b1810;
+  --h-card-muted: #694938;
+  --h-card-border: #e0b072;
+  --h-card-trim: #1d4e35;
+  --h-beam: radial-gradient(ellipse at bottom, rgba(255, 198, 108, 0.82) 0%, rgba(245, 130, 50, 0.26) 48%, transparent 74%);
+  --h-btn-bg: linear-gradient(135deg, #f5a64d 0%, #d46d22 100%);
+  --h-btn-fg: #241008;
+  --h-btn-ring: rgba(255, 219, 160, 0.65);
+  --h-pill-bg: rgba(255, 230, 190, 0.12);
+  --h-pill-border: rgba(245, 170, 87, 0.38);
+  --h-hearth: radial-gradient(ellipse at 50% 100%, rgba(255, 148, 66, 0.32), transparent 58%);
+}
+
+.holiday-theme-parents-christmas {
+  --h-bg: radial-gradient(circle at 50% 18%, #fffaf0 0%, #f7e8cf 56%, #ebd2ae 100%);
+  --h-fg: #4a1520;
+  --h-muted: rgba(74, 21, 32, 0.78);
+  --h-gold: #c9922c;
+  --h-gold-soft: rgba(201, 146, 44, 0.22);
+  --h-accent: #741527;
+  --h-card-bg: linear-gradient(165deg, #fffdf8 0%, #fcf3e3 100%);
+  --h-card-fg: #3b171d;
+  --h-card-muted: #6e464b;
+  --h-card-border: #d4a039;
+  --h-card-trim: #741527;
+  --h-beam: radial-gradient(ellipse at bottom, rgba(246, 200, 102, 0.85) 0%, rgba(220, 162, 62, 0.2) 50%, transparent 74%);
+  --h-btn-bg: linear-gradient(135deg, #87182d 0%, #5e0e1e 100%);
+  --h-btn-fg: #fff9ee;
+  --h-btn-ring: rgba(201, 146, 44, 0.55);
+  --h-pill-bg: rgba(116, 21, 39, 0.08);
+  --h-pill-border: rgba(116, 21, 39, 0.24);
+  --h-hearth: radial-gradient(ellipse at 50% 100%, rgba(212, 160, 57, 0.22), transparent 60%);
+}
+
+.holiday-theme-clients-christmas {
+  --h-bg: radial-gradient(circle at 50% 22%, #19355c 0%, #0d1f38 52%, #060f1d 100%);
+  --h-fg: #f7f4ec;
+  --h-muted: rgba(235, 232, 222, 0.8);
+  --h-gold: #e9c46a;
+  --h-gold-soft: rgba(233, 196, 106, 0.26);
+  --h-accent: #e9c46a;
+  --h-card-bg: linear-gradient(160deg, #102440 0%, #091628 100%);
+  --h-card-fg: #f7f4ec;
+  --h-card-muted: rgba(226, 232, 240, 0.82);
+  --h-card-border: rgba(233, 196, 106, 0.55);
+  --h-card-trim: #e9c46a;
+  --h-beam: radial-gradient(ellipse at bottom, rgba(244, 214, 136, 0.8) 0%, rgba(160, 196, 255, 0.18) 48%, transparent 74%);
+  --h-btn-bg: linear-gradient(135deg, #f0ce78 0%, #cfa042 100%);
+  --h-btn-fg: #0b192d;
+  --h-btn-ring: rgba(248, 228, 168, 0.65);
+  --h-pill-bg: rgba(233, 196, 106, 0.12);
+  --h-pill-border: rgba(233, 196, 106, 0.36);
+  --h-hearth: radial-gradient(ellipse at 50% 100%, rgba(233, 196, 106, 0.15), transparent 62%);
+}
+
+/* Soft bottom hearth / ambient radial layer (static, zero GPU churn) */
+.holiday-hearth-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--h-hearth);
+}
+
+/* Subtle twinkling night sparkle halo behind gift */
+.holiday-halo {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: min(76vw, 440px);
+  height: min(76vw, 440px);
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle, var(--h-gold-soft) 0%, transparent 66%);
+  animation: holiday-halo-pulse 4.2s ease-in-out infinite;
+}
+
+@keyframes holiday-halo-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.72; }
+  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+}
+
+/* ==========================================================================
+   Fairy Lights & Corner Garlands
+   ========================================================================== */
+
+.holiday-garland-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: auto;
+  max-height: 92px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.holiday-corner-sprig {
+  position: absolute;
+  bottom: 0;
+  width: clamp(110px, 19vw, 220px);
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+}
+
+.holiday-corner-sprig--left {
+  left: -10px;
+}
+
+.holiday-corner-sprig--right {
+  right: -10px;
+  transform: scaleX(-1);
+}
+
+.holiday-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: holiday-twinkle 2.6s ease-in-out infinite;
+}
+
+.holiday-bulb-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: holiday-halo-flicker 2.6s ease-in-out infinite;
+}
+
+@keyframes holiday-twinkle {
+  0%, 100% { opacity: 0.7; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes holiday-halo-flicker {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.7; transform: scale(1.18); }
+}
+
+/* ==========================================================================
+   Wrapped Gift Box & Dramatic Unwrap Choreography
+   ========================================================================== */
+
+.holiday-gift-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.holiday-gift-button:focus-visible .holiday-gift-box {
+  outline: 3px solid var(--h-gold);
+  outline-offset: 12px;
+  border-radius: 16px;
+}
+
+.holiday-gift-scene {
+  position: relative;
+  width: clamp(220px, 56vw, 290px);
+  height: clamp(220px, 56vw, 280px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 4;
+}
+
+.holiday-gift-box {
+  position: relative;
+  width: 210px;
+  height: 185px;
+  transform-origin: center bottom;
+  animation: holiday-box-float 3.8s ease-in-out infinite;
+  will-change: transform;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.holiday-gift-button:hover .holiday-gift-box {
+  transform: translateY(-6px) scale(1.03);
+}
+
+@keyframes holiday-box-float {
+  0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+  50% { transform: translateY(-9px) rotate(0.6deg); }
+}
+
+.holiday-gift-shadow {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 196px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.42) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.holiday-gift-body {
+  position: relative;
+  width: 188px;
+  height: 130px;
+  margin: 0 auto;
+  border-radius: 8px 8px 14px 14px;
+  overflow: hidden;
+  box-shadow:
+    inset -18px 0 28px rgba(0, 0, 0, 0.22),
+    inset 14px 0 20px rgba(255, 255, 255, 0.14),
+    0 22px 38px rgba(0, 0, 0, 0.34);
+}
+
+.holiday-gift-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.22) 0%, transparent 42%, transparent 62%, rgba(0, 0, 0, 0.18) 100%);
+  pointer-events: none;
+}
+
+.holiday-ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 28px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.18);
+}
+
+.holiday-ribbon-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 22px;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.holiday-gift-lid {
+  position: relative;
+  width: 208px;
+  height: 44px;
+  margin: 0 auto -6px;
+  border-radius: 10px 10px 6px 6px;
+  z-index: 3;
+  transform-origin: left bottom;
+  box-shadow:
+    inset -14px 0 22px rgba(0, 0, 0, 0.2),
+    inset 10px 4px 14px rgba(255, 255, 255, 0.2),
+    0 10px 18px rgba(0, 0, 0, 0.28);
+  will-change: transform, opacity;
+}
+
+.holiday-gift-lid-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 30px;
+  transform: translateX(-50%);
+}
+
+.holiday-gift-bow {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  width: 112px;
+  height: 54px;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Dangling paper gift tag */
+.holiday-gift-tag {
+  position: absolute;
+  top: 42px;
+  right: -24px;
+  z-index: 5;
+  min-width: 98px;
+  max-width: 132px;
+  padding: 7px 11px 8px;
+  border-radius: 6px 12px 12px 6px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  transform-origin: 8px 6px;
+  transform: rotate(10deg);
+  animation: holiday-tag-sway 3.2s ease-in-out infinite;
+  text-align: left;
+  border: 1px solid rgba(180, 140, 70, 0.35);
+}
+
+.holiday-gift-tag::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 10px;
+  width: 16px;
+  height: 2px;
+  background: var(--h-gold);
+  transform: rotate(-28deg);
+}
+
+@keyframes holiday-tag-sway {
+  0%, 100% { transform: rotate(8deg); }
+  50% { transform: rotate(14deg); }
+}
+
+/* Golden light beam erupting from box during unwrap */
+.holiday-light-beam {
+  position: absolute;
+  bottom: 118px;
+  left: 50%;
+  width: 240px;
+  height: 360px;
+  transform: translateX(-50%) scaleY(0.1) scaleX(0.5);
+  transform-origin: center bottom;
+  background: var(--h-beam);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+  clip-path: polygon(22% 100%, 78% 100%, 100% 0%, 0% 0%);
+}
+
+/* Anticipation & unwrap states */
+.holiday-gift-box.is-unwrapping {
+  animation: holiday-box-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.holiday-gift-box.is-unwrapping .holiday-gift-lid {
+  animation: holiday-lid-pop 860ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+}
+
+.holiday-gift-box.is-unwrapping .holiday-gift-tag {
+  animation: holiday-tag-fly 720ms ease-out 340ms both;
+}
+
+.holiday-gift-box.is-unwrapping .holiday-light-beam {
+  animation: holiday-beam-burst 1050ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+}
+
+.holiday-gift-box.is-unwrapping.is-gentle .holiday-gift-lid {
+  animation: holiday-lid-glide 980ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.holiday-gift-box.is-unwrapping.is-playful .holiday-gift-lid {
+  animation: holiday-lid-rocket 880ms cubic-bezier(0.17, 0.89, 0.32, 1.2) 340ms both;
+}
+
+@keyframes holiday-box-shake {
+  0% { transform: scale(1) rotate(0deg); }
+  18% { transform: scale(1.04, 0.95) rotate(-4deg); }
+  36% { transform: scale(0.98, 1.03) rotate(4deg); }
+  54% { transform: scale(1.05, 0.94) rotate(-3deg); }
+  74% { transform: scale(0.99, 1.05) rotate(2.5deg); }
+  100% { transform: scale(1.03, 0.96) rotate(0deg); }
+}
+
+@keyframes holiday-lid-pop {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  45% { transform: translate(-22px, -110px) rotate(-34deg) scale(1.04); opacity: 1; }
+  100% { transform: translate(-90px, -195px) rotate(-62deg) scale(0.86); opacity: 0; }
+}
+
+@keyframes holiday-lid-rocket {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  38% { transform: translate(18px, -145px) rotate(28deg) scale(1.08); opacity: 1; }
+  100% { transform: translate(86px, -240px) rotate(72deg) scale(0.82); opacity: 0; }
+}
+
+@keyframes holiday-lid-glide {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  60% { transform: translate(-36px, -78px) rotate(-22deg); opacity: 0.9; }
+  100% { transform: translate(-74px, -120px) rotate(-34deg); opacity: 0; }
+}
+
+@keyframes holiday-tag-fly {
+  0% { transform: rotate(10deg) translate(0, 0); opacity: 1; }
+  100% { transform: rotate(54deg) translate(68px, -72px); opacity: 0; }
+}
+
+@keyframes holiday-beam-burst {
+  0% { transform: translateX(-50%) scaleY(0.1) scaleX(0.4); opacity: 0; }
+  35% { transform: translateX(-50%) scaleY(1.05) scaleX(1.05); opacity: 1; }
+  100% { transform: translateX(-50%) scaleY(1.3) scaleX(1.45); opacity: 0; }
+}
+
+/* Primary Unwrap Pill Button */
+.holiday-unwrap-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--h-btn-ring);
+  background: var(--h-btn-bg);
+  color: var(--h-btn-fg);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.holiday-unwrap-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
+}
+
+.holiday-unwrap-cta:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Revealed Christmas Keepsake Card
+   ========================================================================== */
+
+.holiday-card-shell {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  z-index: 5;
+  animation: holiday-card-emerge 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes holiday-card-emerge {
+  0% { opacity: 0; transform: translateY(58px) scale(0.88) rotate(-1.5deg); }
+  62% { opacity: 1; transform: translateY(-6px) scale(1.015) rotate(0.4deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+.holiday-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: clamp(1.75rem, 4.5vw, 3rem) clamp(1.35rem, 4.5vw, 2.75rem);
+  background: var(--h-card-bg);
+  color: var(--h-card-fg);
+  border: 2px solid var(--h-card-border);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.36),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+/* Delicate inner ornamental holiday border frame */
+.holiday-card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 18px;
+  border: 1px solid var(--h-card-border);
+  opacity: 0.58;
+  pointer-events: none;
+}
+
+/* One-shot subtle gold sheen sweep across card on reveal */
+.holiday-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 240, 195, 0.28) 48%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+  animation: holiday-foil-sweep 1.5s cubic-bezier(0.22, 1, 0.36, 1) 420ms 1 both;
+}
+
+@keyframes holiday-foil-sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+.holiday-stagger {
+  animation: holiday-line-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes holiday-line-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Second interactive wax seal (hidden P.S. note) */
+.holiday-wax-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 224, 155, 0.65);
+  color: #fff6e6;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.28),
+    inset 0 2px 6px rgba(255, 255, 255, 0.25),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.holiday-wax-seal:hover {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+.holiday-ps-reveal {
+  animation: holiday-card-emerge 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Interactive polaroid photo stack */
+.holiday-polaroid-deck {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 4.45;
+}
+
+.holiday-polaroid-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: #fffdf9;
+  padding: 10px 10px 38px;
+  color: #2c2420;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+  cursor: pointer;
+  border: 1px solid rgba(210, 190, 155, 0.45);
+}
+
+.holiday-polaroid-tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 68px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(245, 198, 99, 0.62);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Minimal translucent holiday pills (no heavy blur over canvas) */
+.holiday-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--h-pill-bg);
+  border: 1px solid var(--h-pill-border);
+  color: var(--h-fg);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.holiday-pill:hover {
+  transform: translateY(-1px);
+  background: var(--h-gold-soft);
+}
+
+/* Reduced motion: graceful static festive beauty */
+@media (prefers-reduced-motion: reduce) {
+  .holiday-halo,
+  .holiday-bulb,
+  .holiday-bulb-halo,
+  .holiday-gift-box,
+  .holiday-gift-tag,
+  .holiday-card-shell,
+  .holiday-card::after,
+  .holiday-stagger,
+  .holiday-ps-reveal,
+  .holiday-gift-box.is-unwrapping,
+  .holiday-gift-box.is-unwrapping .holiday-gift-lid,
+  .holiday-gift-box.is-unwrapping .holiday-gift-tag,
+  .holiday-gift-box.is-unwrapping .holiday-light-beam {
+    animation: none !important;
+  }
+  .holiday-polaroid-card,
+  .holiday-unwrap-cta,
+  .holiday-wax-seal,
+  .holiday-pill {
+    transition-duration: 120ms !important;
+  }
+}

@@ -13,7 +13,9 @@ export function SiteFooter() {
             <a href={`mailto:${contactEmail}`} className="transition-colors hover:text-ink">{contactEmail}</a>
           </p>
         </div>
-        <div className="flex items-center gap-5 text-xs text-neutral-500">
+        <div className="flex flex-wrap items-center gap-5 text-xs text-neutral-500">
+          <Link href="/work" className="hover:text-ink">Portfolio</Link>
+          <Link href="/blog" className="hover:text-ink">Blog</Link>
           <Link href="/shelf" className="hover:text-ink">Shelf</Link>
           <Link href="/about" className="hover:text-ink">About</Link>
           <ContactTrigger className="inline-flex items-center gap-1 transition-colors hover:text-ink">

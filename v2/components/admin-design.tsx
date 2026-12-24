@@ -8,13 +8,15 @@ import { ArrowDown, ArrowLeft, ArrowUp, ExternalLink, GripVertical, ImagePlus, L
 type Project = {
   id: string; title: string; slug: string; category: string; categories?: string[]; year: string;
   summary: string; description: string; coverImage: string; gallery: string[];
-  tags: string[]; featured: boolean; status: "DRAFT" | "PUBLISHED"; sortOrder: number;
+  tags: string[]; socialLinks?: { label: string; url: string }[]; brandGuidelineUrl?: string; brandGuidelineLabel?: string;
+  featured: boolean; status: "DRAFT" | "PUBLISHED"; sortOrder: number;
   updatedAt?: string;
 };
 type FormProject = Omit<Project, "id" | "updatedAt">;
 const empty: FormProject = {
   title: "", slug: "", category: "Branding", categories: ["Branding"], year: String(new Date().getFullYear()),
   summary: "", description: "", coverImage: "", gallery: [], tags: [],
+  socialLinks: [], brandGuidelineUrl: "", brandGuidelineLabel: "",
   featured: false, status: "DRAFT", sortOrder: 0
 };
 const categoryOptions = ["Branding", "Social media campaigns", "Organizations", "Editorial", "Digital design", "Packaging", "Others"];
@@ -35,6 +37,8 @@ export default function AdminDesign() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [tagInput, setTagInput] = useState("");
+  const [socialLabel, setSocialLabel] = useState("");
+  const [socialUrl, setSocialUrl] = useState("");
   const [draggedProjectId, setDraggedProjectId] = useState<string | null>(null);
   const [draggedImageIndex, setDraggedImageIndex] = useState<number | null>(null);
   const [reordering, setReordering] = useState(false);
@@ -66,7 +70,7 @@ export default function AdminDesign() {
 
   function edit(project: Project) {
     const { id, updatedAt, ...data } = project;
-    setForm({ ...empty, ...data, categories: data.categories?.length ? data.categories : [data.category || "Others"], gallery: data.gallery || [], tags: data.tags || [] });
+    setForm({ ...empty, ...data, categories: data.categories?.length ? data.categories : [data.category || "Others"], gallery: data.gallery || [], tags: data.tags || [], socialLinks: data.socialLinks || [], brandGuidelineUrl: data.brandGuidelineUrl || "", brandGuidelineLabel: data.brandGuidelineLabel || "" });
     setEditingId(id); setSlugTouched(true); setTagInput(""); setError(""); setNotice("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -83,6 +87,30 @@ export default function AdminDesign() {
     if (!response.ok) throw new Error(data.error || `Could not upload ${file.name}.`);
     if (target === "cover") setForm((current) => ({ ...current, coverImage: data.url }));
     else setForm((current) => ({ ...current, gallery: [...current.gallery, data.url] }));
+  }
+
+  async function handleGuidelinePdfUpload(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (file.type !== "application/pdf") {
+      setError("Brand guideline must be a PDF file.");
+      return;
+    }
+    setUploading(true); setError(""); setNotice("");
+    try {
+      const body = new FormData(); body.append("file", file);
+      const response = await fetch("/api/admin/upload", { method: "POST", body });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not upload PDF.");
+      setField("brandGuidelineUrl", data.url);
+      if (!form.brandGuidelineLabel) setField("brandGuidelineLabel", "Download Brand Guideline (PDF)");
+      setNotice("Brand guideline PDF uploaded.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not upload PDF.");
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function handleFiles(event: ChangeEvent<HTMLInputElement>, target: "cover" | "gallery") {
@@ -249,6 +277,51 @@ export default function AdminDesign() {
               <div className="mb-2 flex items-center justify-between"><label className="text-xs font-semibold">Additional images</label><label className="cursor-pointer text-xs font-medium text-[#F05A28]"><input type="file" accept="image/*" className="hidden" multiple onChange={(e) => void handleFiles(e, "gallery")}/><span className="inline-flex items-center gap-1"><Plus size={13}/> Add image</span></label></div>
               {form.gallery.length > 0 ? <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{form.gallery.map((image, index) => <div key={`${image}-${index}`} draggable onDragStart={() => setDraggedImageIndex(index)} onDragOver={(event) => event.preventDefault()} onDrop={() => { if (draggedImageIndex !== null) moveGalleryImage(draggedImageIndex, index); setDraggedImageIndex(null); }} onDragEnd={() => setDraggedImageIndex(null)} className={`group relative aspect-square cursor-grab overflow-hidden rounded-lg border border-neutral-200 active:cursor-grabbing ${draggedImageIndex === index ? "opacity-40" : ""}`}><img src={image} alt={`Gallery image ${index + 1}`} className="h-full w-full object-cover"/><span className="absolute left-1 top-1 rounded-full bg-black/65 px-2 py-1 text-[10px] font-medium text-white"><GripVertical size={11} className="inline"/> {index + 1}</span><div className="absolute bottom-1 left-1 flex gap-1"><button type="button" disabled={index === 0} onClick={() => moveGalleryImage(index, index - 1)} className="rounded-full bg-white/95 p-1.5 shadow disabled:opacity-40" aria-label="Move image earlier"><ArrowUp size={12}/></button><button type="button" disabled={index === form.gallery.length - 1} onClick={() => moveGalleryImage(index, index + 1)} className="rounded-full bg-white/95 p-1.5 shadow disabled:opacity-40" aria-label="Move image later"><ArrowDown size={12}/></button></div><button type="button" onClick={() => setField("gallery", form.gallery.filter((_, i) => i !== index))} className="absolute right-1 top-1 rounded-full bg-white p-1.5 shadow" aria-label="Remove image"><X size={12}/></button></div>)}</div> : <p className="rounded-lg bg-neutral-50 px-3 py-4 text-xs text-neutral-400">No additional images yet.</p>}
               <p className="mt-1 text-[10px] text-neutral-400">Select multiple images at once, then drag to reorder them. Up to 20 images per project.</p>
+            </div>
+
+            {/* Brand Guideline Link or PDF Upload */}
+            <div className="rounded-xl border border-neutral-200 p-3 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-semibold">Brand guideline (PDF or website URL)</label>
+                <label className="cursor-pointer text-xs font-medium text-[#F05A28]">
+                  <input type="file" accept="application/pdf" className="hidden" onChange={(e) => void handleGuidelinePdfUpload(e)} />
+                  <span className="inline-flex items-center gap-1"><Upload size={13}/> Upload PDF</span>
+                </label>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <input value={form.brandGuidelineLabel || ""} onChange={(e) => setField("brandGuidelineLabel", e.target.value)} className="h-10 rounded-lg border border-neutral-200 px-3 text-xs" placeholder="Button label (e.g. Brand Guideline)" />
+                <input value={form.brandGuidelineUrl || ""} onChange={(e) => setField("brandGuidelineUrl", e.target.value)} className="h-10 rounded-lg border border-neutral-200 px-3 text-xs" placeholder="https://... or uploaded PDF URL" />
+              </div>
+            </div>
+
+            {/* Brand Social Media Links */}
+            <div className="rounded-xl border border-neutral-200 p-3 space-y-2.5">
+              <label className="block text-xs font-semibold">Brand social media / website links</label>
+              <div className="grid gap-2 sm:grid-cols-[0.8fr_1.2fr_auto]">
+                <input value={socialLabel} onChange={(e) => setSocialLabel(e.target.value)} className="h-10 rounded-lg border border-neutral-200 px-3 text-xs" placeholder="Platform (e.g. Instagram)" />
+                <input value={socialUrl} onChange={(e) => setSocialUrl(e.target.value)} className="h-10 rounded-lg border border-neutral-200 px-3 text-xs" placeholder="https://instagram.com/..." />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!socialLabel.trim() || !/^https?:\/\//i.test(socialUrl.trim())) return;
+                    setField("socialLinks", [...(form.socialLinks || []), { label: socialLabel.trim(), url: socialUrl.trim() }].slice(0, 8));
+                    setSocialLabel(""); setSocialUrl("");
+                  }}
+                  className="rounded-lg border border-neutral-200 px-3 text-xs font-medium hover:bg-neutral-50"
+                >
+                  Add
+                </button>
+              </div>
+              {(form.socialLinks || []).length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {(form.socialLinks || []).map((item, idx) => (
+                    <span key={`${item.label}-${idx}`} className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1 text-xs">
+                      {item.label}
+                      <button type="button" onClick={() => setField("socialLinks", (form.socialLinks || []).filter((_, i) => i !== idx))}>×</button>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div><label className="mb-1.5 block text-xs font-semibold">Tags / services</label><div className="flex gap-2"><input value={tagInput} onChange={(e) => setTagInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addTag(e); } }} className="h-10 min-w-0 flex-1 rounded-lg border border-neutral-200 px-3 text-sm" placeholder="e.g. Art direction"/><button type="button" onClick={() => addTag()} className="rounded-lg border border-neutral-200 px-3 text-xs font-medium">Add</button></div><div className="mt-2 flex flex-wrap gap-2">{form.tags.map((tag) => <button type="button" key={tag} onClick={() => setField("tags", form.tags.filter((item) => item !== tag))} className="rounded-full bg-neutral-100 px-3 py-1.5 text-xs">{tag} ×</button>)}</div></div>

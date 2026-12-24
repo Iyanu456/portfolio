@@ -16,6 +16,22 @@ function normalize(body: Record<string, unknown>): DesignProjectData {
   const categories = Array.isArray(body.categories)
     ? [...new Set(body.categories.map((item) => clean(item, 60)).filter((item) => allowedCategories.includes(item)))].slice(0, allowedCategories.length)
     : [allowedCategories.includes(clean(body.category, 60)) ? clean(body.category, 60) : "Others"];
+  const socialLinks = Array.isArray(body.socialLinks)
+    ? body.socialLinks
+        .map((item) => {
+          if (!item || typeof item !== "object") return null;
+          const row = item as Record<string, unknown>;
+          const label = clean(row.label, 40);
+          const url = clean(row.url, 2048);
+          return label && /^https?:\/\//i.test(url) ? { label, url } : null;
+        })
+        .filter((item): item is { label: string; url: string } => item !== null)
+        .slice(0, 8)
+    : [];
+  const brandGuidelineUrl = /^https?:\/\//i.test(clean(body.brandGuidelineUrl, 2048))
+    ? clean(body.brandGuidelineUrl, 2048)
+    : "";
+  const brandGuidelineLabel = clean(body.brandGuidelineLabel, 60);
   const status = body.status === "PUBLISHED" ? "PUBLISHED" : "DRAFT";
   return {
     title, slug,
@@ -25,7 +41,7 @@ function normalize(body: Record<string, unknown>): DesignProjectData {
     summary: clean(body.summary, 300),
     description: clean(body.description, 12000),
     coverImage: clean(body.coverImage, 2048),
-    gallery, tags,
+    gallery, tags, socialLinks, brandGuidelineUrl, brandGuidelineLabel,
     featured: body.featured === true,
     status,
     sortOrder: Number.isFinite(Number(body.sortOrder)) ? Math.max(0, Math.min(9999, Number(body.sortOrder))) : 0

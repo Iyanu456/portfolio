@@ -8,6 +8,7 @@ import SubscriptionStatusSync from "@/components/subscription-status-sync";
 import SupportPaymentModal from "@/components/support-payment-modal";
 import ContactModal from "@/components/contact-modal";
 import DesignContactModal from "@/components/design-contact-modal";
+import ChristmasRouteChromeGuard from "@/components/christmas/christmas-chrome-guard";
 import { Lexend } from "next/font/google";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://localhost:3000";
@@ -82,9 +83,13 @@ export default function RootLayout({
       <body className={lexend.variable}>
         <SiteAnalytics />
         <SubscriptionStatusSync />
-        <SiteHeader />
+        <ChristmasRouteChromeGuard>
+          <SiteHeader />
+        </ChristmasRouteChromeGuard>
         <main>{children}</main>
-        <SiteFooter />
+        <ChristmasRouteChromeGuard>
+          <SiteFooter />
+        </ChristmasRouteChromeGuard>
         <SupportPaymentModal />
         <ContactModal />
         <DesignContactModal />

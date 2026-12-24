@@ -7,15 +7,15 @@ import ThemeToggle from "@/components/theme-toggle";
 
 const links = [
   { href: "/", label: "Home" },
+  { href: "/blog", label: "Blog" },
   { href: "/shelf", label: "The Shelf" },
-  { href: "/about", label: "About" },
 ];
 
 const workLinks = [
-  { href: "/work", label: "Overview", description: "A collection of work across disciplines.", icon: ArrowUpRight },
+  { href: "/work", label: "Portfolio", description: "Overview of work across all disciplines.", icon: ArrowUpRight },
   { href: "/design", label: "Design", description: "Visual identities, campaigns, and digital experiences.", icon: Shapes },
-  { href: "/work#architecture", label: "Architecture", description: "Spatial thinking, buildings, and place.", icon: Layers3 },
-  { href: "/work#technology", label: "Technology & making", description: "Software, products, and experiments.", icon: Code2 },
+  { href: "/architecture", label: "Architecture", description: "Under construction — join the early access waitlist.", icon: Layers3 },
+  { href: "/tech", label: "Web Development & Tech", description: "Full-stack web apps, software, and technical builds.", icon: Code2 },
 ];
 
 export function SiteHeader() {
@@ -33,12 +33,14 @@ export function SiteHeader() {
         <Link href="/" onClick={closeMenus} className="text-sm font-semibold tracking-[-0.035em] sm:text-base" aria-label="Iyanu Oyerinde home">Iyanu</Link>
 
         <nav className="hidden items-center gap-7 sm:flex" aria-label="Main navigation">
-          {links.slice(0, 2).map((link) => <Link key={link.href} href={link.href} className="text-sm text-neutral-600 transition-colors hover:text-accent">{link.label}</Link>)}
+          <Link href="/" className="text-sm text-neutral-600 transition-colors hover:text-accent">Home</Link>
           <div className="relative">
             <button type="button" onClick={() => setWorkOpen((open) => !open)} aria-expanded={workOpen} aria-controls="work-mega-menu" className={`inline-flex items-center gap-1.5 text-sm transition-colors hover:text-accent ${workOpen ? "text-accent" : "text-neutral-600"}`}>
               Work <ChevronDown size={14} className={`transition-transform ${workOpen ? "rotate-180" : ""}`} />
             </button>
           </div>
+          <Link href="/blog" className="text-sm text-neutral-600 transition-colors hover:text-accent">Blog</Link>
+          <Link href="/shelf" className="text-sm text-neutral-600 transition-colors hover:text-accent">The Shelf</Link>
           <Link href="/about" className="text-sm text-neutral-600 transition-colors hover:text-accent">About</Link>
           <Link href="/contact" className="text-sm text-neutral-600 transition-colors hover:text-accent">Contact</Link>
           <ThemeToggle />
@@ -53,7 +55,7 @@ export function SiteHeader() {
       {workOpen && <div id="work-mega-menu" className="absolute left-0 right-0 top-full hidden border-b border-line bg-paper shadow-xl sm:block">
         <div className="mx-auto max-w-6xl px-8 py-7">
           <div className="mb-6 text-center">
-            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-accent">Explore</p>
+            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-accent">Portfolio</p>
             <h2 className="mt-2 text-xl font-medium tracking-tight">Work across disciplines</h2>
           </div>
           <div className="grid grid-cols-4 gap-4">
@@ -69,7 +71,7 @@ export function SiteHeader() {
       </div>}
 
       {menuOpen && <nav className="border-t border-line bg-paper px-5 py-3 shadow-lg sm:hidden" aria-label="Mobile navigation">
-        {links.slice(0, 2).map((link) => <Link key={link.href} href={link.href} onClick={closeMenus} className="block rounded-lg px-3 py-3 text-sm text-neutral-700 hover:bg-neutral-100 hover:text-accent">{link.label}</Link>)}
+        {links.slice(0, 1).map((link) => <Link key={link.href} href={link.href} onClick={closeMenus} className="block rounded-lg px-3 py-3 text-sm text-neutral-700 hover:bg-neutral-100 hover:text-accent">{link.label}</Link>)}
         <div className="rounded-lg">
           <button type="button" onClick={() => setWorkOpen((open) => !open)} aria-expanded={workOpen} className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-sm text-neutral-700 hover:bg-neutral-100 hover:text-accent">
             Work <ChevronDown size={15} className={`transition-transform ${workOpen ? "rotate-180" : ""}`} />
@@ -81,6 +83,8 @@ export function SiteHeader() {
             </Link>)}
           </div>}
         </div>
+        <Link href="/blog" onClick={closeMenus} className="block rounded-lg px-3 py-3 text-sm text-neutral-700 hover:bg-neutral-100 hover:text-accent">Blog</Link>
+        <Link href="/shelf" onClick={closeMenus} className="block rounded-lg px-3 py-3 text-sm text-neutral-700 hover:bg-neutral-100 hover:text-accent">The Shelf</Link>
         <Link href="/about" onClick={closeMenus} className="block rounded-lg px-3 py-3 text-sm text-neutral-700 hover:bg-neutral-100 hover:text-accent">About</Link>
         <Link href="/contact" onClick={closeMenus} className="block rounded-lg px-3 py-3 text-sm text-neutral-700 hover:bg-neutral-100 hover:text-accent">Contact</Link>
       </nav>}

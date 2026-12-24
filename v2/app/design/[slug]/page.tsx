@@ -83,7 +83,34 @@ export default async function DesignProjectPage({ params }: Context) {
               {project.tags?.length > 0 && <div><dt className="text-xs text-neutral-400">Focus</dt><dd className="mt-1 leading-6">{project.tags.join(" · ")}</dd></div>}
             </dl>
           </aside>*/}
-          <div className="max-w-2xl whitespace-pre-wrap text-[15px] leading-8 text-neutral-600">{project.description}</div>
+          <div className="max-w-2xl whitespace-pre-wrap text-[15px] leading-8 text-neutral-600">
+            {project.description}
+            {(project.brandGuidelineUrl || (project.socialLinks && project.socialLinks.length > 0)) && (
+              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+                {project.brandGuidelineUrl && (
+                  <a
+                    href={project.brandGuidelineUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent"
+                  >
+                    {project.brandGuidelineLabel || "Brand Guideline"} <ArrowUpRight size={13} />
+                  </a>
+                )}
+                {project.socialLinks?.map((item, idx) => (
+                  <a
+                    key={`${item.label}-${idx}`}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-ink"
+                  >
+                    {item.label} <ArrowUpRight size={12} />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </div></MotionReveal>
         <MotionReveal delay={110}><div className="pt-3 sm:pt-5">
           <DesignProjectGallery images={galleryImages.map((src: string, index: number) => ({ src, alt: `${project.title} — image ${index + 2}` }))}/>
