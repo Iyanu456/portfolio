@@ -3,10 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 import { PostCover } from "@/components/post-cover";
 import type { Post } from "@/content/posts";
 
-type ShelfPost = Post & { contentHtml?: string; coverImage?: string | null };
+export type PostCardData = Post & { contentHtml?: string; coverImage?: string | null };
 
 
-export function PostCard({ post, index = 0 }: { post: ShelfPost; index?: number }) {
+export function PostCard({ post, index = 0 }: { post: PostCardData; index?: number }) {
   const isDraft = post.body.length === 0 && !post.contentHtml;
   const content = (
     <article className="group grid min-w-0 grid-cols-1 gap-4 border-t border-line py-5 transition-colors sm:grid-cols-[minmax(140px,220px)_minmax(0,1fr)] sm:gap-6 sm:py-6 md:grid-cols-[220px_minmax(0,1fr)]">

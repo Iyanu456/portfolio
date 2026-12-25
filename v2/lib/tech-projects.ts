@@ -30,7 +30,9 @@ export type TechProjectDTO = {
   updatedAt: string;
 };
 
-const starterTechProjects: Omit<TechProject, "_id" | "createdAt" | "updatedAt">[] = [
+type TechProjectSeed = Omit<TechProjectDTO, "id" | "updatedAt">;
+
+const starterTechProjects: TechProjectSeed[] = [
   {
     name: "SketchCV",
     year: "Web App",
