@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, LoaderCircle, Save } from "lucide-react";
 
 type Settings = { hdPriceNgn: number; freeWidth: number; freeHeight: number; freeQuality: number };
-const defaults: Settings = { hdPriceNgn: 1000, freeWidth: 540, freeHeight: 675, freeQuality: 45 };
+const defaults: Settings = { hdPriceNgn: 1000, freeWidth: 1080, freeHeight: 1350, freeQuality: 45 };
 
 export default function ChristmasCardMakerAdmin() {
   const [settings, setSettings] = useState(defaults);

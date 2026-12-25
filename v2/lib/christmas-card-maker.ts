@@ -36,8 +36,8 @@ export type ChristmasCardPayment = Document & {
 
 const defaultSettings: ChristmasCardMakerSettings = {
   hdPriceNgn: 1000,
-  freeWidth: 540,
-  freeHeight: 675,
+  freeWidth: 1080,
+  freeHeight: 1350,
   freeQuality: 45,
   messageMaxLength: 240,
   updatedAt: new Date().toISOString(),
@@ -56,14 +56,23 @@ export async function getCardMakerSettingsCollection() {
 export async function getCardMakerSettings(): Promise<ChristmasCardMakerSettings> {
   const collection = await getCardMakerSettingsCollection();
   const record = await collection.findOne({ _id: "singleton" } as never);
+  // Move settings saved by the original 540 × 675 defaults to the current free export size.
+  if (record?.freeWidth === 540 && record?.freeHeight === 675) {
+    await collection.updateOne(
+      { _id: "singleton" } as never,
+      { $set: { freeWidth: 1080, freeHeight: 1350 } } as never,
+    );
+    record.freeWidth = 1080;
+    record.freeHeight = 1350;
+  }
   return { ...defaultSettings, ...(record || {}), updatedAt: record?.updatedAt || defaultSettings.updatedAt };
 }
 
 export async function updateCardMakerSettings(input: Partial<ChristmasCardMakerSettings>) {
   const next: ChristmasCardMakerSettings = {
     hdPriceNgn: clampNumber(input.hdPriceNgn, 1000, 100, 500000),
-    freeWidth: clampNumber(input.freeWidth, 540, 320, 1080),
-    freeHeight: clampNumber(input.freeHeight, 675, 400, 1350),
+    freeWidth: clampNumber(input.freeWidth, 1080, 320, 1080),
+    freeHeight: clampNumber(input.freeHeight, 1350, 400, 1350),
     freeQuality: clampNumber(input.freeQuality, 45, 15, 80),
     messageMaxLength: 240,
     updatedAt: new Date().toISOString(),

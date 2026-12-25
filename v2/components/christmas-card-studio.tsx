@@ -47,6 +47,10 @@ function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number)
   return rows;
 }
 
+function titleCaseName(value: string) {
+  return value.trim().toLocaleLowerCase().replace(/(^|[\s'-])([\p{L}])/gu, (_, boundary: string, letter: string) => `${boundary}${letter.toLocaleUpperCase()}`);
+}
+
 async function paintCard(canvas: HTMLCanvasElement, draft: Draft, width: number, height: number, isCurrent: () => boolean = () => true) {
   const [background, ribbon, userPhoto, art] = await Promise.all([
     image(bgAsset),
@@ -59,10 +63,12 @@ async function paintCard(canvas: HTMLCanvasElement, draft: Draft, width: number,
   const fontVariables = getComputedStyle(fontSource);
   const cinzelFamily = fontVariables.getPropertyValue("--font-card-cinzel").trim() || '"Cinzel Decorative"';
   const montserratFamily = fontVariables.getPropertyValue("--font-card-montserrat").trim() || "Montserrat";
+  const recipientFamily = fontVariables.getPropertyValue("--font-card-recipient").trim() || "Rosellinda Alyamore";
   await Promise.all([
-    document.fonts.load(`400 ${80 * scale}px ${cinzelFamily}`),
+    document.fonts.load(`400 ${77.6 * scale}px ${cinzelFamily}`),
     document.fonts.load(`500 ${28 * scale}px ${montserratFamily}`),
     document.fonts.load(`700 ${28 * scale}px ${montserratFamily}`),
+    document.fonts.load(`400 ${45.9 * scale}px ${recipientFamily}`),
   ]);
   if (!isCurrent()) return;
   const frame = document.createElement("canvas");
@@ -75,7 +81,7 @@ async function paintCard(canvas: HTMLCanvasElement, draft: Draft, width: number,
     const left = 92 * scale; const top = 88 * scale; const cardWidth = 690 * scale; const cardHeight = 566 * scale;
     ctx.save();
     ctx.translate(left + cardWidth / 2, top + cardHeight / 2);
-    ctx.rotate(-0.095);
+    ctx.rotate(6.7 * Math.PI / 180);
     ctx.shadowColor = "rgba(38, 26, 20, .22)"; ctx.shadowBlur = 22 * scale; ctx.shadowOffsetY = 12 * scale;
     ctx.fillStyle = "#fffdfb"; ctx.fillRect(-cardWidth / 2, -cardHeight / 2, cardWidth, cardHeight);
     ctx.shadowColor = "transparent";
@@ -85,25 +91,25 @@ async function paintCard(canvas: HTMLCanvasElement, draft: Draft, width: number,
     const ratio = Math.max(photoW / userPhoto.width, photoH / userPhoto.height);
     const cropW = photoW / ratio; const cropH = photoH / ratio;
     ctx.drawImage(userPhoto, (userPhoto.width - cropW) / 2, (userPhoto.height - cropH) / 2, cropW, cropH, -cardWidth / 2 + inset, -cardHeight / 2 + inset, photoW, photoH);
-    ctx.fillStyle = "#b71f30"; ctx.font = `500 ${29 * scale}px ${montserratFamily}, sans-serif`;
-    ctx.fillText(draft.recipient, -cardWidth / 2 + 52 * scale, cardHeight / 2 - 34 * scale, cardWidth - 105 * scale);
+    ctx.fillStyle = "#b71f30"; ctx.font = `400 ${45.9 * scale}px ${recipientFamily}, cursive`;
+    ctx.fillText(titleCaseName(draft.recipient), -cardWidth / 2 + 52 * scale, cardHeight / 2 - 64 * scale, cardWidth - 105 * scale);
     ctx.restore();
   } else if (art) {
     const artWidth = 700 * scale;
     const artHeight = art.height * artWidth / art.width;
     ctx.drawImage(art, 72 * scale, 40 * scale, artWidth, artHeight);
-    ctx.save(); ctx.translate(170 * scale, 620 * scale); ctx.rotate(-0.09);
-    ctx.fillStyle = "#b71f30"; ctx.font = `500 ${29 * scale}px ${montserratFamily}, sans-serif`;
-    ctx.fillText(draft.recipient, 0, 0, 380 * scale); ctx.restore();
+    ctx.save(); ctx.translate(170 * scale, 590 * scale); ctx.rotate(6.7 * Math.PI / 180);
+    ctx.fillStyle = "#b71f30"; ctx.font = `400 ${45.9 * scale}px ${recipientFamily}, cursive`;
+    ctx.fillText(titleCaseName(draft.recipient), 0, 0, 380 * scale); ctx.restore();
   }
 
   const storyExtra = Math.max(0, height - 1350 * scale);
   const top = (824 * scale) + storyExtra * 0.18;
   ctx.fillStyle = "#302c2a";
-  ctx.font = `400 ${80 * scale}px ${cinzelFamily}, Georgia, serif`;
+  ctx.font = `400 ${77.6 * scale}px ${cinzelFamily}, Georgia, serif`;
   ctx.textBaseline = "top";
-  ctx.fillText("MERRY", 132 * scale, top, 590 * scale);
-  ctx.fillText("CHRISTMAS", 132 * scale, top + 83 * scale, 670 * scale);
+  ctx.fillText("Merry", 132 * scale, top, 590 * scale);
+  ctx.fillText("Christmas", 132 * scale, top + 83 * scale, 670 * scale);
 
   const messageY = top + 186 * scale;
   const messageSize = 27 * scale;

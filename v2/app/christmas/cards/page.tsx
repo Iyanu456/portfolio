@@ -10,6 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default async function ChristmasCardsPage() {
-  const settings = await getCardMakerSettings().catch(() => ({ hdPriceNgn: 1000, freeWidth: 540, freeHeight: 675, freeQuality: 45, messageMaxLength: 240, updatedAt: new Date().toISOString() }));
+  const settings = await getCardMakerSettings().catch(() => ({ hdPriceNgn: 1000, freeWidth: 1080, freeHeight: 1350, freeQuality: 45, messageMaxLength: 240, updatedAt: new Date().toISOString() }));
   return <ChristmasCardStudio settings={settings} />;
 }

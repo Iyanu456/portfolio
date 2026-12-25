@@ -89,12 +89,6 @@ export default async function HomePage() {
             <ContactTrigger className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink">
               Get in touch
             </ContactTrigger>
-            <Link
-              href="/blog"
-              className="text-sm text-neutral-600 underline decoration-line underline-offset-4 transition-colors hover:text-ink"
-            >
-              Read the blog
-            </Link>
           </div>
         </MotionReveal>
       </section>
